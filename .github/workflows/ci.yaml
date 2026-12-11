@@ -28,6 +28,8 @@ jobs:
         run: |
           export CPLUS_INCLUDE_PATH=/usr/include/gdal
           export C_INCLUDE_PATH=/usr/include/gdal
+          # ubuntu-latest ships CMake 4, which rejects osmium 3.5's cmake_minimum_required(2.8.12)
+          export CMAKE_POLICY_VERSION_MINIMUM=3.5
           pip install -r requirements-dev.txt
       - name: Run Tests
         run: |
