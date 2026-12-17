@@ -5,7 +5,7 @@ from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import get_template
 
-from_email = 'OSM Export Tool <{0}>'.format(settings.EMAIL_HOST_USER)
+from_email = 'OSM Export Tool <{0}>'.format(settings.DEFAULT_FROM_EMAIL)
 reply_to = []
 if settings.REPLY_TO_EMAIL:
     reply_to.append(settings.REPLY_TO_EMAIL)
