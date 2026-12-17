@@ -52,7 +52,7 @@ def email_validation(strategy, backend, code, partial_token):  # pragma: no cove
     text = get_template('osm/verify_osm_email.txt').render(ctx)
     html = get_template('osm/verify_osm_email.html').render(ctx)
     msg = EmailMultiAlternatives(
-        subject, text, to=[code.email], from_email="HOT Export Tool <exports@hotosmmail.org>"
+        subject, text, to=[code.email], from_email="HOT Export Tool <{0}>".format(settings.DEFAULT_FROM_EMAIL)
     )
     msg.attach_alternative(html, "text/html")
     msg.send()

@@ -118,6 +118,7 @@ Most of these environment variables have reasonable default settings.
 - `DJANGO_ENV` Django environment. Set to `development` to enable development tools and email logging to the console.
 - `EMAIL_HOST_USER` SMTP username.
 - `EMAIL_HOST_PASSWORD` SMTP password.
+- `DEFAULT_FROM_EMAIL` Sender address for outgoing mail. Defaults to `EMAIL_HOST_USER`.
 - `EMAIL_USE_TLS` Whether to use TLS when sending mail. Optional.
 - `HOSTNAME` Publicly-addressable hostname. Defaults to `export.hotosm.org`
 - `USE_X_FORWARDED_HOST` - Whether Django is running behind a proxy. Defaults to `False`
