@@ -3,7 +3,7 @@ import { FormattedMessage } from "react-intl";
 
 class Banner extends Component {
   state = {
-    consent: localStorage.getItem("accept-consent", undefined),
+    consent: localStorage.getItem("accept-consent"),
   };
 
   Close = (accept) => {
@@ -16,11 +16,13 @@ class Banner extends Component {
     }
 
     // _paq object belongs to Matomo. Check v3.html page.
-    window._paq.push([event]);
+    if (window._paq) {
+      window._paq.push([event]);
+    }
   };
 
   render() {
-    if (this.state.consent) {
+    if (this.state.consent !== null) {
       return null;
     }
 
